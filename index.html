@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBA-makrógyűjtemény – mintamakrók Wordre, PowerPointra és Outlookra</title>
+<meta name="description" content="Rövid VBA-mintamakrók a Wordhöz, a PowerPointhoz és az Outlookhoz, magyarázattal. Készítette: Bakó Tamás.">
+<meta name="author" content="Bakó Tamás">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">VBA-makrógyűjtemény</a>
+    <nav aria-label="Fő navigáció"><ul><li><a href="index.html#kezdes">Kezdés</a></li><li><a href="index.html#mintamakrok">Mintamakrók</a></li><li><a href="index.html#puska">Python–VBA puska</a></li><li><a href="index.html#biztonsag">Biztonság</a></li><li><a href="kodnyomozo.html">Kódnyomozó</a></li><li><a href="letoltesek.html">Letöltések</a></li><li><a href="forrasok.html">Források</a></li></ul></nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Makrók, amelyek helyetted kattintanak</h1>
+      <p>Rövid VBA-mintamakrók a Wordhöz, a PowerPointhoz és az Outlookhoz. Mindegyik mellett ott a lépésenkénti útmutató, a kód sorról sorra elmagyarázva, és egy gyakori hiba, amire figyelned kell.</p>
+      <a class="cta" href="#mintamakrok">Ugrás a mintamakrókhoz</a> <a class="cta ghost" href="kodnyomozo.html">Kódnyomozó</a>
+    </div>
+    <div class="demo" aria-label="Példa: egy Outlook-makró és az általa készített levél">
+      <pre class="code"><code><span class="k">Set</span> level = Application.CreateItem(<span class="n">olMailItem</span>)
+level.To = cimek(i)
+level.Subject = <span class="s">&quot;Meghívó a karácsonyi vásárra&quot;</span>
+level.Body = <span class="s">&quot;Kedves &quot;</span> &amp; nevek(i) &amp; <span class="s">&quot;!&quot;</span>
+level.Display</code></pre>
+      <div class="draft" role="img" aria-label="A makró által létrehozott levélpiszkozat">
+        <div class="meta"><b>Címzett:</b> anna@example.com<br><b>Tárgy:</b> Meghívó a karácsonyi vásárra</div>
+        <strong>Kedves Anna!</strong><br>Szeretettel várunk az iskolai karácsonyi vásáron.
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="kezdes" class="start">
+  <div class="wrap">
+    <h2>Így kezdj hozzá</h2>
+    <p class="intro">Ugyanez a négy lépés kell a Wordben, a PowerPointban és a klasszikus Outlookban is.</p>
+    <ol>
+      <li><strong>Kapcsold be a Fejlesztőeszközöket</strong>Fájl → Beállítások → Menüszalag testreszabása → Fejlesztőeszközök.</li>
+      <li><strong>Nyisd meg a VBA-szerkesztőt</strong>Nyomd meg az <kbd>Alt</kbd>+<kbd>F11</kbd> billentyűket.</li>
+      <li><strong>Szúrj be egy modult</strong>Insert → Module, majd másold be a makró kódját.</li>
+      <li><strong>Futtasd és mentsd</strong>Futtatás: <kbd>F5</kbd>. Mentés .docm vagy .pptm formátumban, különben a makró elvész.</li>
+    </ol>
+  </div>
+</section>
+
+
+<section id="olvasas" class="howto">
+  <div class="wrap">
+    <h2>Hogyan olvass egy makrót?</h2>
+    <p class="intro">A mintamakrókban ugyanaz a néhány építőelem ismétlődik. Ha ezeket felismered, bármelyik kódot el tudod olvasni.</p>
+    <dl>
+      <div><dt>Sub Nev() … End Sub</dt><dd>A makró eleje és vége. A név alapján indítod el az Alt+F8 listából.</dd></div>
+      <div><dt>Dim valtozo As Tipus</dt><dd>Létrehoz egy változót, és megadja, mit tárolhat: számot (Integer, Long), szöveget (String), bekezdést (Paragraph), diát (Slide) vagy bármit (Variant).</dd></div>
+      <div><dt>objektum.Tulajdonsag = ertek</dt><dd>Az objektum egy jellemzőjét állítja be. Például a level.Subject = "Meghívó" a levél tárgyát adja meg.</dd></div>
+      <div><dt>objektum.Metodus</dt><dd>Az objektummal végrehajt egy műveletet. Például a level.Display megnyitja a levelet.</dd></div>
+      <div><dt>Set valtozo = objektum</dt><dd>Objektumot (diát, levelet) Set-tel adunk értékül. Ha lemarad, 91-es futási hibát kapsz.</dd></div>
+      <div><dt>For Each elem In gyujtemeny … Next</dt><dd>Végigmegy egy gyűjtemény minden elemén, például minden bekezdésen vagy dián. Olyan, mint Pythonban a for elem in lista:</dd></div>
+      <div><dt>For i = 1 To 10 … Next i</dt><dd>Számlálós ciklus: az i 1-től 10-ig megy.</dd></div>
+      <div><dt>If feltetel Then … End If</dt><dd>Csak akkor futtatja a benne lévő sorokat, ha a feltétel igaz.</dd></div>
+      <div><dt>With objektum … End With</dt><dd>Rövidítés: a blokkon belül a ponttal kezdődő sorok mind erre az objektumra vonatkoznak.</dd></div>
+      <div><dt>"szöveg" &amp; valtozo</dt><dd>Az &amp; jel összefűzi a szövegeket és a számokat.</dd></div>
+      <div><dt>' megjegyzés</dt><dd>Az aposztróf utáni rész magyarázat az olvasónak, a gép nem futtatja.</dd></div>
+      <div><dt>sor vége: szóköz + _</dt><dd>A hosszú utasítás a következő sorban folytatódik.</dd></div>
+      <div><dt>wdReplaceAll, ppLayoutTitleOnly, olMailItem</dt><dd>Beépített állandók. Az elejük mutatja, melyik programé: wd = Word, pp = PowerPoint, ol = Outlook.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="mintamakrok">
+  <div class="wrap">
+    <h2>Mintamakrók</h2>
+    <p class="intro">Kattints egy makróra: lenyílik a leírás, a kód és a soronkénti magyarázat. Egyszerre egy makró van nyitva. A kódot a gombbal másolhatod ki.</p>
+    <div class="filters" role="group" aria-label="Szűrés alkalmazás szerint">
+      <button type="button" data-f="all" aria-pressed="true">Mind</button>
+      <button type="button" data-f="word" aria-pressed="false">Word</button>
+      <button type="button" data-f="ppt" aria-pressed="false">PowerPoint</button>
+      <button type="button" data-f="out" aria-pressed="false">Outlook</button>
+    </div>
+    
+<details class="recipe" name="mintamakrok" data-app="word" id="dupla-szokoz">
+  <summary>
+    <span class="app app-word">Word</span>
+    <span class="rtitle">Dupla szóközök törlése</span>
+    <span class="rlead">Egy kattintással eltünteti a dupla szóközöket az egész dokumentumból. A makrórögzítővel is felveheted.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>Word, a Find (Keresés és csere) objektum, egy dokumentum, amelyben dupla szóközök vannak.</p>
+      <h4>Így csináld</h4>
+      <ol><li>Fejlesztőeszközök → Makró rögzítése, név: DuplaSzokozokTorlese.</li><li>Ctrl+H: a Keresett szöveg két szóköz, a Csere erre egy szóköz → Az összes cseréje.</li><li>Rögzítés leállítása, majd Alt+F11: töröld a felesleges sorokat, és állítsd a teljes dokumentumra (ActiveDocument.Content).</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A With … End With blokkban nem kell minden sorba kiírni az objektumot. Az Execute metódus a wdReplaceAll beállítással mindent egyszerre cserél.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> Négy egymás utáni szóközből egy futás után kettő marad. Ilyenkor futtasd újra a makrót.</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-dupla-szokoz">Kód másolása</button>
+      <pre class="code" id="code-dupla-szokoz"><code><span class="k">Sub</span> DuplaSzokozokTorlese()
+    <span class="k">With</span> ActiveDocument.Content.Find
+        .ClearFormatting
+        .Replacement.ClearFormatting
+        .Text = <span class="s">&quot;  &quot;</span>              <span class="c">&#x27; két szóköz</span>
+        .Replacement.Text = <span class="s">&quot; &quot;</span>   <span class="c">&#x27; egy szóköz</span>
+        .Execute Replace:=<span class="n">wdReplaceAll</span>
+    <span class="k">End</span> <span class="k">With</span>
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <img src="img/dupla-szokoz.png" alt="Előtte: a programfüzet szövegében több helyen két szóköz áll egymás után (kiemelve). Utána: mindenhol egy szóköz van." loading="lazy" width="900">
+      <figcaption>A makró előtt és után: a kiemelt dupla szóközökből egy szóköz lesz.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">Sub</span> DuplaSzokozokTorlese()</code></pre></td><td>A makró eleje és neve. Ezen a néven találod meg az Alt+F8 listában. Az üres zárójel azt jelenti, hogy a makró nem vár bemenő adatot.</td></tr><tr><td><pre class="code mini"><code><span class="k">With</span> ActiveDocument.Content.Find</code></pre></td><td>Az ActiveDocument a most megnyitott dokumentum, a Content a teljes szövege, a Find pedig a Keresés és csere ablak kódbeli megfelelője. A With miatt a ponttal kezdődő sorok mind erre vonatkoznak, nem kell újra kiírni.</td></tr><tr><td><pre class="code mini"><code>.ClearFormatting
+.Replacement.ClearFormatting</code></pre></td><td>Törli az előző keresésből maradt formázási feltételeket (például „csak félkövér”), hogy biztosan minden szóközt megtaláljon.</td></tr><tr><td><pre class="code mini"><code>.Text = <span class="s">&quot;  &quot;</span>              <span class="c">&#x27; két szóköz</span></code></pre></td><td>Ezt keressük: két szóközt. Az aposztróf utáni rész megjegyzés, a gép nem veszi figyelembe.</td></tr><tr><td><pre class="code mini"><code>.Replacement.Text = <span class="s">&quot; &quot;</span>   <span class="c">&#x27; egy szóköz</span></code></pre></td><td>Erre cseréljük: egyetlen szóközre.</td></tr><tr><td><pre class="code mini"><code>.Execute Replace:=<span class="n">wdReplaceAll</span></code></pre></td><td>Elindítja a keresést, és minden találatot kicserél. Ez felel meg „Az összes cseréje” gombnak. A wdReplaceAll a Word beépített állandója.</td></tr><tr><td><pre class="code mini"><code><span class="k">End</span> <span class="k">With</span>
+<span class="k">End</span> <span class="k">Sub</span></code></pre></td><td>Lezárja a With blokkot, majd magát a makrót.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+<details class="recipe" name="mintamakrok" data-app="word" id="cimsorok">
+  <summary>
+    <span class="app app-word">Word</span>
+    <span class="rtitle">Címsorok egységesítése</span>
+    <span class="rlead">A rövid, félkövér bekezdésekből Címsor 1 stílusú címsort csinál. Ezt a rögzítő nem tudja, mert ciklus kell hozzá.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>Word, a Paragraphs gyűjtemény, egy For Each ciklus.</p>
+      <h4>Így csináld</h4>
+      <ol><li>Alt+F11 → Insert → Module.</li><li>Másold be a kódot, és futtasd (F5).</li><li>Nyisd meg a Navigációs ablakot: megjelentek a címsorok.</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A For Each ugyanaz, mint Pythonban a for bek in …. A wdStyleHeading1 beépített konstans: magyar Wordben a „Címsor 1”, angolban a „Heading 1” stílust jelenti.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> Ha a stílus nevét szövegként írod be („Heading 1”), magyar Wordben hibát kapsz. Használd a konstanst.</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-cimsorok">Kód másolása</button>
+      <pre class="code" id="code-cimsorok"><code><span class="k">Sub</span> CimsorokEgysegesitese()
+    <span class="k">Dim</span> bek <span class="k">As</span> <span class="t">Paragraph</span>
+    <span class="k">For</span> <span class="k">Each</span> bek <span class="k">In</span> ActiveDocument.Paragraphs
+        <span class="k">If</span> bek.Range.Bold = <span class="k">True</span> <span class="k">And</span> _
+           Len(bek.Range.Text) &lt; 60 <span class="k">Then</span>
+            bek.Style = ActiveDocument.Styles(<span class="n">wdStyleHeading1</span>)
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">Next</span> bek
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <img src="img/cimsorok.png" alt="Előtte: a „Helyszín és időpont” és a „Program” félkövér, normál szöveg. Utána: mindkettő Címsor 1 stílusú, nagyobb, kék címsor." loading="lazy" width="900">
+      <figcaption>A rövid, félkövér bekezdésekből Címsor 1 lesz, így a Navigációs ablakban is megjelennek.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">Dim</span> bek <span class="k">As</span> <span class="t">Paragraph</span></code></pre></td><td>Létrehoz egy bek nevű változót, amely egy bekezdést tud tárolni. A Dim … As … a változó típusát adja meg, ilyet Pythonban nem kell írni.</td></tr><tr><td><pre class="code mini"><code><span class="k">For</span> <span class="k">Each</span> bek <span class="k">In</span> ActiveDocument.Paragraphs</code></pre></td><td>Végigmegy a dokumentum összes bekezdésén. Minden körben a bek éppen az aktuális bekezdés, mint Pythonban a for bek in bekezdesek: sorban.</td></tr><tr><td><pre class="code mini"><code><span class="k">If</span> bek.Range.Bold = <span class="k">True</span> <span class="k">And</span> _
+   Len(bek.Range.Text) &lt; 60 <span class="k">Then</span></code></pre></td><td>A feltétel: a bekezdés szövege (Range) félkövér, és 60 karakternél rövidebb. A sor végi szóköz és aláhúzás azt jelenti, hogy az utasítás a következő sorban folytatódik.</td></tr><tr><td><pre class="code mini"><code>bek.Style = ActiveDocument.Styles(<span class="n">wdStyleHeading1</span>)</code></pre></td><td>Ha a feltétel igaz, a bekezdés stílusa Címsor 1 lesz. A wdStyleHeading1 a beépített címsorstílus azonosítója, ezért magyar és angol Wordben is működik.</td></tr><tr><td><pre class="code mini"><code><span class="k">End</span> <span class="k">If</span></code></pre></td><td>Itt ér véget a feltétel: ami utána jön, az minden bekezdésre lefut.</td></tr><tr><td><pre class="code mini"><code><span class="k">Next</span> bek</code></pre></td><td>Jöhet a következő bekezdés. Ha nincs több, a ciklus véget ér.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+<details class="recipe" name="mintamakrok" data-app="word" id="bekezdesszamlalo">
+  <summary>
+    <span class="app app-word">Word</span>
+    <span class="rtitle">Bekezdésszámláló</span>
+    <span class="rlead">Üzenetablakban kiírja, hány bekezdésből áll a dokumentum.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>Word, a Paragraphs gyűjtemény Count tulajdonsága, a MsgBox.</p>
+      <h4>Így csináld</h4>
+      <ol><li>Alt+F11 → Insert → Module.</li><li>Másold be a kódot, és futtasd (F5).</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A Count a gyűjtemény elemeinek száma. Az &amp; összefűzi a szöveget és a számot.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> A szavak számához ne a Words.Count-ot használd, mert az az írásjeleket is számolja. Helyette: ActiveDocument.ComputeStatistics(wdStatisticWords).</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-bekezdesszamlalo">Kód másolása</button>
+      <pre class="code" id="code-bekezdesszamlalo"><code><span class="k">Sub</span> BekezdesSzamlalo()
+    <span class="k">Dim</span> db <span class="k">As</span> <span class="t">Long</span>
+    db = ActiveDocument.Paragraphs.Count
+    MsgBox <span class="s">&quot;A dokumentumban &quot;</span> &amp; db &amp; <span class="s">&quot; bekezdés van.&quot;</span>
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <img src="img/bekezdesszamlalo.png" alt="Üzenetablak a következő szöveggel: A dokumentumban 15 bekezdés van. Alatta egy OK gomb." loading="lazy" width="900">
+      <figcaption>A demófájlon (vasar_program.docx) futtatva ezt az üzenetet kapod.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">Dim</span> db <span class="k">As</span> <span class="t">Long</span></code></pre></td><td>Egy db nevű, egész szám tárolására való változó. A Long típus nagy számokat is elbír.</td></tr><tr><td><pre class="code mini"><code>db = ActiveDocument.Paragraphs.Count</code></pre></td><td>A Paragraphs gyűjtemény Count tulajdonsága megadja, hány bekezdés van. Az eredmény a db változóba kerül.</td></tr><tr><td><pre class="code mini"><code>MsgBox <span class="s">&quot;A dokumentumban &quot;</span> &amp; db &amp; <span class="s">&quot; bekezdés van.&quot;</span></code></pre></td><td>Üzenetablakban kiírja a mondatot. Az &amp; összefűzi a szövegrészeket a számmal, mint Pythonban a +.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+<details class="recipe" name="mintamakrok" data-app="ppt" id="diak-listabol">
+  <summary>
+    <span class="app app-ppt">PowerPoint</span>
+    <span class="rtitle">Diák egy listából</span>
+    <span class="rlead">Egy lista minden eleméből külön diát készít a bemutató végére, saját háttérszínnel és áttűnéssel.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>PowerPoint, a Slides gyűjtemény Add metódusa, egy Array lista. A PowerPointban nincs makrórögzítő, ezért ezt kódban írjuk meg.</p>
+      <h4>Így csináld</h4>
+      <ol><li>Alt+F11 → Insert → Module.</li><li>Írd át a listát a saját programpontjaidra, és ha akarod, a színeket is.</li><li>Futtasd (F5), majd indítsd el a diavetítést (F5 a PowerPointban): a diák áttűnéssel váltanak.</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A két lista azonos indexű eleme tartozik össze: az első programpont az első színt kapja. A Slides.Add egy diát ad vissza, és mivel ez objektum, Set-tel adjuk értékül.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> Ha a FollowMasterBackground sor lemarad, a dia a mintadia hátterét tartja meg, és a háttérszín nem változik.</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-diak-listabol">Kód másolása</button>
+      <pre class="code" id="code-diak-listabol"><code><span class="k">Sub</span> DiakListabol()
+    <span class="k">Dim</span> programok <span class="k">As</span> <span class="t">Variant</span>, szinek <span class="k">As</span> <span class="t">Variant</span>
+    <span class="k">Dim</span> i <span class="k">As</span> <span class="t">Integer</span>
+    <span class="k">Dim</span> dia <span class="k">As</span> <span class="t">Slide</span>
+    programok = Array(<span class="s">&quot;Megnyitó&quot;</span>, <span class="s">&quot;Kézműves vásár&quot;</span>, <span class="s">&quot;Kórusműsor&quot;</span>, <span class="s">&quot;Tombola&quot;</span>)
+    szinek = Array(RGB(31, 58, 46), RGB(178, 58, 72), _
+                   RGB(47, 95, 143), RGB(30, 127, 134))
+    <span class="k">For</span> i = LBound(programok) <span class="k">To</span> UBound(programok)
+        <span class="k">Set</span> dia = ActivePresentation.Slides.Add( _
+            ActivePresentation.Slides.Count + 1, <span class="n">ppLayoutTitleOnly</span>)
+        <span class="k">With</span> dia.Shapes.Title.TextFrame.TextRange
+            .Text = programok(i)
+            .Font.Color.RGB = RGB(255, 255, 255)   <span class="c">&#x27; fehér cím</span>
+        <span class="k">End</span> <span class="k">With</span>
+        dia.FollowMasterBackground = <span class="n">msoFalse</span>       <span class="c">&#x27; saját háttér</span>
+        dia.Background.Fill.Solid
+        dia.Background.Fill.ForeColor.RGB = szinek(i)
+        dia.SlideShowTransition.EntryEffect = <span class="n">ppEffectFadeSmoothly</span>
+        dia.SlideShowTransition.Duration = 1        <span class="c">&#x27; 1 mp áttűnés</span>
+    <span class="k">Next</span> i
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <video controls muted loop playsinline preload="metadata" poster="img/diak-listabol.png" aria-label="Videó: a címdia után négy új dia jelenik meg áttűnéssel – Megnyitó (sötétzöld), Kézműves vásár (bordó), Kórusműsor (kék), Tombola (türkiz), mindegyiken fehér cím."><source src="media/diak-attunessel.mp4" type="video/mp4">A böngésződ nem játssza le a videót. <a href="media/diak-attunessel.mp4">Letöltés (MP4)</a></video>
+      <figcaption>A makró eredménye vetítésben: négy új dia, saját háttérszínnel és 1 másodperces áttűnéssel.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">Dim</span> programok <span class="k">As</span> <span class="t">Variant</span>, szinek <span class="k">As</span> <span class="t">Variant</span>
+<span class="k">Dim</span> i <span class="k">As</span> <span class="t">Integer</span>
+<span class="k">Dim</span> dia <span class="k">As</span> <span class="t">Slide</span></code></pre></td><td>Két lista (programpontok és színek), egy számláló, és a dia, amely az éppen létrehozott diát tárolja. A Variant bármit, tömböt is tárolhat.</td></tr><tr><td><pre class="code mini"><code>programok = Array(<span class="s">&quot;Megnyitó&quot;</span>, <span class="s">&quot;Kézműves vásár&quot;</span>, <span class="s">&quot;Kórusműsor&quot;</span>, <span class="s">&quot;Tombola&quot;</span>)</code></pre></td><td>Egy négyelemű lista a programpontokkal. Az első elem indexe 0, az utolsóé 3.</td></tr><tr><td><pre class="code mini"><code>szinek = Array(RGB(31, 58, 46), RGB(178, 58, 72), _
+               RGB(47, 95, 143), RGB(30, 127, 134))</code></pre></td><td>Négy háttérszín. Az RGB(piros, zöld, kék) függvény 0–255 közötti értékekből keveri ki a színt: ez sötétzöld, bordó, kék és türkiz.</td></tr><tr><td><pre class="code mini"><code><span class="k">For</span> i = LBound(programok) <span class="k">To</span> UBound(programok)</code></pre></td><td>Az i 0-tól 3-ig megy. Pythonban így írnád: for i in range(len(programok)):</td></tr><tr><td><pre class="code mini"><code><span class="k">Set</span> dia = ActivePresentation.Slides.Add( _
+    ActivePresentation.Slides.Count + 1, <span class="n">ppLayoutTitleOnly</span>)</code></pre></td><td>Új, „Csak cím” elrendezésű diát szúr be a bemutató végére. Mivel a dia objektum, Set kell elé.</td></tr><tr><td><pre class="code mini"><code><span class="k">With</span> dia.Shapes.Title.TextFrame.TextRange
+    .Text = programok(i)
+    .Font.Color.RGB = RGB(255, 255, 255)
+<span class="k">End</span> <span class="k">With</span></code></pre></td><td>A dia címének szövege a lista i-edik eleme lesz, a betű színe fehér, hogy a sötét háttéren is jól olvasható legyen. A With miatt a hosszú objektumnevet csak egyszer kell kiírni.</td></tr><tr><td><pre class="code mini"><code>dia.FollowMasterBackground = <span class="n">msoFalse</span></code></pre></td><td>Megmondja, hogy a dia ne a mintadia (a téma) hátterét kövesse, hanem sajátot kapjon. E nélkül a háttérszín nem változna.</td></tr><tr><td><pre class="code mini"><code>dia.Background.Fill.Solid
+dia.Background.Fill.ForeColor.RGB = szinek(i)</code></pre></td><td>Egyszínű kitöltést állít be a háttérre, és a színe a szinek lista i-edik eleme lesz.</td></tr><tr><td><pre class="code mini"><code>dia.SlideShowTransition.EntryEffect = <span class="n">ppEffectFadeSmoothly</span>
+dia.SlideShowTransition.Duration = 1</code></pre></td><td>A diára lépéskor finom áttűnés jön (a PowerPoint „Áttűnés” effektusa), amely 1 másodpercig tart. Ez a vetítésben látszik.</td></tr><tr><td><pre class="code mini"><code><span class="k">Next</span> i</code></pre></td><td>Jöhet a következő programpont. Négy kör után négy új, színes dia van.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+<details class="recipe" name="mintamakrok" data-app="ppt" id="cimmeret">
+  <summary>
+    <span class="app app-ppt">PowerPoint</span>
+    <span class="rtitle">Egyforma címméret minden dián</span>
+    <span class="rlead">Minden dia címét 40 pontos betűméretre állítja, és átugorja azokat a diákat, amelyeken nincs cím.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>PowerPoint, a Slides gyűjtemény, a Shapes.HasTitle tulajdonság.</p>
+      <h4>Így csináld</h4>
+      <ol><li>Alt+F11 → Insert → Module.</li><li>Futtasd (F5).</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A HasTitle megmondja, van-e a dián cím helyőrző. Csak akkor nyúlunk hozzá, ha van.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> A feltétel nélkül az első cím nélküli diánál hibával leáll a makró.</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-cimmeret">Kód másolása</button>
+      <pre class="code" id="code-cimmeret"><code><span class="k">Sub</span> CimmeretEgysegesitese()
+    <span class="k">Dim</span> dia <span class="k">As</span> <span class="t">Slide</span>
+    <span class="k">For</span> <span class="k">Each</span> dia <span class="k">In</span> ActivePresentation.Slides
+        <span class="k">If</span> dia.Shapes.HasTitle <span class="k">Then</span>
+            dia.Shapes.Title.TextFrame.TextRange.Font.Size = 40
+        <span class="k">End</span> <span class="k">If</span>
+    <span class="k">Next</span> dia
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <img src="img/cimmeret.png" alt="Előtte: a diák címei különböző méretűek, az egyik dián nincs cím, csak kép. Utána: minden cím egyforma méretű, a cím nélküli dia változatlan." loading="lazy" width="900">
+      <figcaption>Minden cím 40 pontos lesz; a cím nélküli diát a HasTitle ellenőrzés miatt kihagyja.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">For</span> <span class="k">Each</span> dia <span class="k">In</span> ActivePresentation.Slides</code></pre></td><td>Végigmegy a bemutató összes diáján.</td></tr><tr><td><pre class="code mini"><code><span class="k">If</span> dia.Shapes.HasTitle <span class="k">Then</span></code></pre></td><td>Csak akkor megy tovább, ha a dián van cím. A HasTitle igaz vagy hamis értéket ad.</td></tr><tr><td><pre class="code mini"><code>dia.Shapes.Title.TextFrame.TextRange.Font.Size = 40</code></pre></td><td>A cím betűmérete 40 pont lesz: a Font a betűtípus, a Size a mérete.</td></tr><tr><td><pre class="code mini"><code><span class="k">End</span> <span class="k">If</span>
+<span class="k">Next</span> dia</code></pre></td><td>Lezárja a feltételt, és jöhet a következő dia.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+<details class="recipe" name="mintamakrok" data-app="out" id="meghivok">
+  <summary>
+    <span class="app app-out">Outlook</span>
+    <span class="rtitle">Személyre szabott meghívók</span>
+    <span class="rlead">Minden címzettnek külön, névre szóló meghívót készít piszkozatként. Olyan, mint egy kódból írt körlevél.</span>
+  </summary>
+  <div class="rbody">
+    <div class="rtext">
+      <h4>Amire szükséged lesz</h4>
+      <p>Klasszikus Outlook (az új Outlook nem futtat VBA-t), a CreateItem metódus, két lista.</p>
+      <h4>Így csináld</h4>
+      <ol><li>A klasszikus Outlookban: Alt+F11 → Insert → Module.</li><li>Írd át a neveket és a címeket.</li><li>Futtasd (F5): a piszkozatok megnyílnak. Csak ellenőrzés után küldd el őket.</li></ol>
+      <h4>Hogyan működik?</h4>
+      <p>A két lista azonos indexű elemei tartoznak össze. A .Display megnyitja a piszkozatot, a .Send azonnal elküldené.</p>
+      <p class="oops"><strong>Gyakori hiba:</strong> Ha .Display helyett .Send áll a kódban, egy elírt cím is azonnal kimegy. Előbb mindig nézd meg a leveleket.</p>
+    </div>
+    <div class="codewrap">
+      <button class="copy" type="button" data-target="code-meghivok">Kód másolása</button>
+      <pre class="code" id="code-meghivok"><code><span class="k">Sub</span> MeghivoLevelek()
+    <span class="k">Dim</span> nevek <span class="k">As</span> <span class="t">Variant</span>, cimek <span class="k">As</span> <span class="t">Variant</span>
+    <span class="k">Dim</span> i <span class="k">As</span> <span class="t">Integer</span>
+    <span class="k">Dim</span> level <span class="k">As</span> <span class="t">Outlook</span>.<span class="t">MailItem</span>
+    nevek = Array(<span class="s">&quot;Anna&quot;</span>, <span class="s">&quot;Bence&quot;</span>, <span class="s">&quot;Csilla&quot;</span>)
+    cimek = Array(<span class="s">&quot;anna@example.com&quot;</span>, <span class="s">&quot;bence@example.com&quot;</span>, _
+                  <span class="s">&quot;csilla@example.com&quot;</span>)
+    <span class="k">For</span> i = LBound(nevek) <span class="k">To</span> UBound(nevek)
+        <span class="k">Set</span> level = Application.CreateItem(<span class="n">olMailItem</span>)
+        level.To = cimek(i)
+        level.Subject = <span class="s">&quot;Meghívó a karácsonyi vásárra&quot;</span>
+        level.Body = <span class="s">&quot;Kedves &quot;</span> &amp; nevek(i) &amp; <span class="s">&quot;!&quot;</span> &amp; <span class="n">vbCrLf</span> &amp; <span class="n">vbCrLf</span> &amp; _
+                     <span class="s">&quot;Szeretettel várunk az iskolai karácsonyi vásáron.&quot;</span>
+        level.Display   <span class="c">&#x27; előbb megnézzük, csak utána küldjük el</span>
+    <span class="k">Next</span> i
+<span class="k">End</span> <span class="k">Sub</span></code></pre>
+    </div>
+    
+    <figure class="result">
+      <h4>Az eredmény</h4>
+      <img src="img/meghivok.png" alt="Három levélpiszkozat: Anna, Bence és Csilla címére, „Meghívó a karácsonyi vásárra” tárggyal és névre szóló megszólítással." loading="lazy" width="900">
+      <figcaption>Három névre szóló piszkozat – elküldeni csak átnézés után kell.</figcaption>
+    </figure>
+    <div class="lines">
+      <h4>Sorról sorra</h4>
+      <table>
+        <thead><tr><th scope="col">Kódsor</th><th scope="col">Mit csinál?</th></tr></thead>
+        <tbody><tr><td><pre class="code mini"><code><span class="k">Dim</span> nevek <span class="k">As</span> <span class="t">Variant</span>, cimek <span class="k">As</span> <span class="t">Variant</span>
+<span class="k">Dim</span> i <span class="k">As</span> <span class="t">Integer</span>
+<span class="k">Dim</span> level <span class="k">As</span> <span class="t">Outlook</span>.<span class="t">MailItem</span></code></pre></td><td>Két lista (nevek és e-mail-címek), egy számláló, és a level, amely egy e-mailt tud tárolni.</td></tr><tr><td><pre class="code mini"><code>nevek = Array(<span class="s">&quot;Anna&quot;</span>, <span class="s">&quot;Bence&quot;</span>, <span class="s">&quot;Csilla&quot;</span>)
+cimek = Array(<span class="s">&quot;anna@example.com&quot;</span>, <span class="s">&quot;bence@example.com&quot;</span>, _
+              <span class="s">&quot;csilla@example.com&quot;</span>)</code></pre></td><td>Az azonos helyen álló név és cím tartozik össze: Anna – anna@example.com. Az example.com próbacím, nem megy ki rá levél.</td></tr><tr><td><pre class="code mini"><code><span class="k">For</span> i = LBound(nevek) <span class="k">To</span> UBound(nevek)</code></pre></td><td>Minden névre egyszer lefut, itt háromszor.</td></tr><tr><td><pre class="code mini"><code><span class="k">Set</span> level = Application.CreateItem(<span class="n">olMailItem</span>)</code></pre></td><td>Az Outlook (Application) létrehoz egy új, üres levelet. Az olMailItem azt jelenti, hogy e-mailt kérünk, nem például találkozót.</td></tr><tr><td><pre class="code mini"><code>level.To = cimek(i)
+level.Subject = <span class="s">&quot;Meghívó a karácsonyi vásárra&quot;</span></code></pre></td><td>Kitölti a címzettet és a tárgyat. Ezek a levél tulajdonságai.</td></tr><tr><td><pre class="code mini"><code>level.Body = <span class="s">&quot;Kedves &quot;</span> &amp; nevek(i) &amp; <span class="s">&quot;!&quot;</span> &amp; <span class="n">vbCrLf</span> &amp; <span class="n">vbCrLf</span> &amp; _
+             <span class="s">&quot;Szeretettel várunk az iskolai karácsonyi vásáron.&quot;</span></code></pre></td><td>A levél szövege: a megszólításba az aktuális név kerül. A vbCrLf egy sortörés, kettő egymás után egy üres sor.</td></tr><tr><td><pre class="code mini"><code>level.Display</code></pre></td><td>Megnyitja a kész piszkozatot, hogy átnézd. Ez metódus, vagyis művelet. A .Send ellenőrzés nélkül azonnal elküldené.</td></tr><tr><td><pre class="code mini"><code><span class="k">Next</span> i</code></pre></td><td>Jöhet a következő név.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+  </div>
+</section>
+
+<section id="puska" class="cheat">
+  <div class="wrap">
+    <h2>Amit Pythonban már tudsz – VBA-ul</h2>
+    <p class="intro">A ciklus, az elágazás és a lista ugyanúgy működik, csak más a jelölés. A legfontosabb különbség az utolsó sor: objektumot Set-tel adunk értékül.</p>
+    <table>
+      <thead><tr><th scope="col">Python</th><th scope="col">VBA</th></tr></thead>
+      <tbody><tr><td><code>for i in range(1, 11):</code></td><td><code>For i = 1 To 10 … Next i</code></td></tr><tr><td><code>for elem in lista:</code></td><td><code>For Each elem In lista … Next elem</code></td></tr><tr><td><code>if a &gt; b: … else:</code></td><td><code>If a &gt; b Then … Else … End If</code></td></tr><tr><td><code>a == b</code></td><td><code>a = b</code></td></tr><tr><td><code>&quot;a&quot; + &quot;b&quot;</code></td><td><code>&quot;a&quot; &amp; &quot;b&quot;</code></td></tr><tr><td><code>print(&quot;Szia&quot;)</code></td><td><code>MsgBox &quot;Szia&quot;</code></td></tr><tr><td><code># megjegyzés</code></td><td><code>&#x27; megjegyzés</code></td></tr><tr class="hot"><td><code>obj = valami</code></td><td><code>Set obj = valami</code></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="biztonsag" class="safety">
+  <div class="wrap">
+    <h2>Mielőtt makrót futtatsz</h2>
+    <p class="intro">A makró bármit megtehet, amit te: fájlt törölhet, letölthet, levelet küldhet. Ezért ez a négy szabály mindig érvényes.</p>
+    <ul>
+      <li><strong>Makróbarát formátum</strong>A makró csak .docm és .pptm fájlban marad meg. A .docx és a .pptx nem tárolja.</li>
+      <li><strong>Ismeretlen forrásból nem futtatunk makrót</strong>Ha nem tudod, ki írta, és mit csinál, ne engedélyezd.</li>
+      <li><strong>A letöltött fájl blokkolva van</strong>A Windowsos Office alapból blokkolja az internetről származó fájlok makróit. Megbízható fájlnál: jobb klikk → Tulajdonságok → Általános → Feloldás.</li>
+      <li><strong>Levélnél előbb .Display</strong>Nézd meg a piszkozatokat, és csak utána küldd el őket. A .Send azonnal elküldi a levelet.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rolam" class="about">
+  <div class="wrap">
+    <div class="monogram" aria-hidden="true">BT</div>
+    <div>
+      <h2>Rólam</h2>
+      <p>Bakó Tamás vagyok, a Szegedi Tudományegyetem hallgatója. Ezt az oldalt a „Dokumentumkészítés és publikálás informatikusoknak” kurzusra készítettem, az „Egy rendezvény, három makró” című bemutató órámhoz.</p>
+      <p>A mintamakrók egy iskolai karácsonyi vásár szervezésének feladataiból születtek: rendbe tenni a programfüzetet, diákat készíteni a programpontokból, és meghívót küldeni mindenkinek. A kódokat az órán élőben is bemutatom.</p>
+      <p>Az órához tartozó tanulói oldal: <a href="https://sites.google.com/view/makrok-az-irodaban">Makrók az irodában (Google Sites)</a>. A bemutató demófájljai és a makrók .bas formátumban a <a href="letoltesek.html">Letöltések</a> oldalon érhetők el.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Készítette Bakó Tamás, 2026. december. A kódok szabadon felhasználhatók az órán és otthon.</p>
+    <p class="flinks"><a href="index.html#rolam">Rólam</a> · <a href="kodnyomozo.html">Kódnyomozó</a> · <a href="letoltesek.html">Letöltések</a> · <a href="forrasok.html">Források</a> · <a href="https://sites.google.com/view/makrok-az-irodaban">Tanulói oldal (Google Sites)</a></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    var text = el.innerText;
+    function done(ok) { btn.textContent = ok ? 'Kimásolva' : 'Jelöld ki és másold (Ctrl+C)'; setTimeout(function () { btn.textContent = 'Kód másolása'; }, 2000); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand('copy')); } catch (e) { done(false); }
+    }
+  });
+});
+document.querySelectorAll('details.recipe').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (!d.open) return;
+    document.querySelectorAll('details.recipe').forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  });
+});
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var f = b.dataset.f;
+    document.querySelectorAll('.recipe').forEach(function (r) { r.hidden = !(f === 'all' || r.dataset.app === f); if (r.hidden) r.open = false; });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letöltések – VBA-makrógyűjtemény</title>
+<meta name="description" content="A mintamakrók .bas fájljai és a demófájlok letöltése.">
+<meta name="author" content="Bakó Tamás">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">VBA-makrógyűjtemény</a>
+    <nav aria-label="Fő navigáció"><ul><li><a href="index.html#kezdes">Kezdés</a></li><li><a href="index.html#mintamakrok">Mintamakrók</a></li><li><a href="index.html#puska">Python–VBA puska</a></li><li><a href="index.html#biztonsag">Biztonság</a></li><li><a href="kodnyomozo.html">Kódnyomozó</a></li><li><a href="letoltesek.html" aria-current="page">Letöltések</a></li><li><a href="forrasok.html">Források</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="pagehead"><div class="wrap"><h1>Letöltések</h1><p>A mintamakrók importálható .bas fájlként, és a két demófájl, amelyen kipróbálhatod őket.</p></div></div>
+<section><div class="wrap">
+  <table class="dl">
+    <thead><tr><th scope="col">Fájl</th><th scope="col">Mit tartalmaz?</th><th scope="col">Hogyan használd?</th></tr></thead>
+    <tbody><tr><td><a href="letoltes/WordMakrok.bas" download>WordMakrok.bas</a><span class="size">1 KB</span></td><td>A három Word-makró: DuplaSzokozokTorlese, CimsorokEgysegesitese, BekezdesSzamlalo.</td><td>VBA-szerkesztő (Alt+F11) → File → Import File…</td></tr><tr><td><a href="letoltes/PowerPointMakrok.bas" download>PowerPointMakrok.bas</a><span class="size">1 KB</span></td><td>A két PowerPoint-makró: DiakListabol (háttérszínnel és áttűnéssel), CimmeretEgysegesitese.</td><td>VBA-szerkesztő (Alt+F11) → File → Import File…</td></tr><tr><td><a href="letoltes/OutlookMakrok.bas" download>OutlookMakrok.bas</a><span class="size">1 KB</span></td><td>Az Outlook-makró: MeghivoLevelek (névre szóló piszkozatok).</td><td>Csak a klasszikus Outlookban: Alt+F11 → File → Import File…</td></tr><tr><td><a href="letoltes/vasar_program.docx" download>vasar_program.docx</a><span class="size">36 KB</span></td><td>A vásár programfüzete dupla szóközökkel és formázatlan, félkövér címekkel – ezen próbáld ki a Word-makrókat.</td><td>Importáld a WordMakrok.bas-t, futtasd, majd mentsd .docm-ként.</td></tr><tr><td><a href="letoltes/vasar_diak.pptx" download>vasar_diak.pptx</a><span class="size">28 KB</span></td><td>Egy címdiás bemutató: ehhez adja hozzá a DiakListabol a négy színes diát.</td><td>Importáld a PowerPointMakrok.bas-t, futtasd, majd mentsd .pptm-ként.</td></tr><tr><td><a href="media/diak-attunessel.mp4" download>diak-attunessel.mp4</a><span class="size">98 KB</span></td><td>Rövid videó a DiakListabol makró eredményéről.</td><td>Bármilyen videólejátszóval megnézhető.</td></tr></tbody>
+  </table>
+</div></section>
+<section class="howimport"><div class="wrap">
+  <h2>Így importálsz egy .bas fájlt</h2>
+  <ol>
+    <li>Nyisd meg a demófájlt (vagy a saját dokumentumodat) a Wordben, illetve a PowerPointban.</li>
+    <li>Nyomd meg az <kbd>Alt</kbd>+<kbd>F11</kbd> billentyűket: megnyílik a VBA-szerkesztő.</li>
+    <li>File → Import File… → válaszd ki a letöltött .bas fájlt. Bal oldalt, a Modules mappában megjelenik a modul.</li>
+    <li>Kattints a futtatni kívánt makró belsejébe, és nyomd meg az <kbd>F5</kbd> billentyűt.</li>
+    <li>Mentsd makróbarát formátumban: .docm, illetve .pptm. A .docx és a .pptx nem tárolja a makrót.</li>
+  </ol>
+  <p class="note"><strong>Biztonság:</strong> ha egy letöltött .docm vagy .pptm fájl makróit blokkolja az Office, csak megbízható forrás esetén oldd fel: jobb klikk a fájlon → Tulajdonságok → Általános → Feloldás. A .bas fájl sima szöveg, importálás előtt meg is nyithatod Jegyzettömbben.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Készítette Bakó Tamás, 2026. december. A kódok szabadon felhasználhatók az órán és otthon.</p>
+    <p class="flinks"><a href="index.html#rolam">Rólam</a> · <a href="kodnyomozo.html">Kódnyomozó</a> · <a href="letoltesek.html">Letöltések</a> · <a href="forrasok.html">Források</a> · <a href="https://sites.google.com/view/makrok-az-irodaban">Tanulói oldal (Google Sites)</a></p>
+  </div>
+</footer>
+</body>
+</html>

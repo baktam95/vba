@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kódnyomozó – VBA-makrógyűjtemény</title>
+<meta name="description" content="Négy VBA-kódrészlet kérdésekkel és lenyitható megoldással.">
+<meta name="author" content="Bakó Tamás">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">VBA-makrógyűjtemény</a>
+    <nav aria-label="Fő navigáció"><ul><li><a href="index.html#kezdes">Kezdés</a></li><li><a href="index.html#mintamakrok">Mintamakrók</a></li><li><a href="index.html#puska">Python–VBA puska</a></li><li><a href="index.html#biztonsag">Biztonság</a></li><li><a href="kodnyomozo.html" aria-current="page">Kódnyomozó</a></li><li><a href="letoltesek.html">Letöltések</a></li><li><a href="forrasok.html">Források</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<div class="pagehead"><div class="wrap"><h1>Kódnyomozó</h1><p>Négy rövid kódrészlet az órai Kahoot-játékból. Nézd meg a kódot, gondold végig a kérdést, és csak utána nyisd le a megoldást. Ha elakadsz, a <a href="index.html#olvasas" style="color:#fff">Hogyan olvass egy makrót?</a> rész segít.</p></div></div>
+<section><div class="wrap puzzles">
+  <article class="puzzle">
+    <img src="img/kod1_mit_csinal.png" alt="Kódrészlet: Sub Rejtely(): For Each dia In ActivePresentation.Slides – dia.Shapes.Title.TextFrame.TextRange.Font.Size = 40 – Next dia – End Sub" loading="lazy">
+    <div>
+      <span class="num">1. rejtély</span>
+      <h2>Mit csinál ez a makró? Mi történik, ha egy dián nincs cím?</h2>
+      <details><summary>Megoldás</summary><p>Minden dia címének betűméretét 40 pontra állítja. Ha egy dián nincs cím, a makró hibával leáll. Kivédhető egy ellenőrzéssel: <code>If dia.Shapes.HasTitle Then … End If</code>.</p></details>
+    </div>
+  </article>
+  <article class="puzzle">
+    <img src="img/kod2_hol_a_hiba.png" alt="Kódrészlet: Sub Meghivo(): Dim level As Outlook.MailItem – level = Application.CreateItem(olMailItem) – level.To = &quot;anna@example.com&quot; – level.Subject = &quot;Meghívó&quot; – level.Send – End Sub" loading="lazy">
+    <div>
+      <span class="num">2. rejtély</span>
+      <h2>Melyik sor miatt nem fut le? Melyik sor kockázatos?</h2>
+      <details><summary>Megoldás</summary><p>A 3. sorból hiányzik a <code>Set</code>, ezért 91-es futási hiba jön. A <code>level.Send</code> ellenőrzés nélkül azonnal elküldi a levelet – helyette <code>level.Display</code> kell, és csak átnézés után küldjük el.</p></details>
+    </div>
+  </article>
+  <article class="puzzle">
+    <img src="img/kod3_mi_hianyzik.png" alt="Kódrészlet: Sub BekezdesSzamlalo(): Dim db As Long – db = ActiveDocument.Paragraphs.Count – ______ &quot;A dokumentumban &quot; &amp; db &amp; &quot; bekezdés van.&quot; – End Sub" loading="lazy">
+    <div>
+      <span class="num">3. rejtély</span>
+      <h2>Mi kerül a ______ helyére?</h2>
+      <details><summary>Megoldás</summary><p>A <code>MsgBox</code>. Ha a szavakat akarod megszámolni: <code>ActiveDocument.ComputeStatistics(wdStatisticWords)</code>.</p></details>
+    </div>
+  </article>
+  <article class="puzzle">
+    <img src="img/kod4_nev_a_targyba.png" alt="Kódrészlet: For i = LBound(nevek) To UBound(nevek) – Set level = Application.CreateItem(olMailItem) – level.To = cimek(i) – level.Subject = &quot;Meghívó&quot; (ide kellene a név is) – level.Display – Next i" loading="lazy">
+    <div>
+      <span class="num">4. rejtély</span>
+      <h2>Melyik sorral kerül a név is a levél tárgyába?</h2>
+      <details><summary>Megoldás</summary><p><code>level.Subject = "Meghívó – " &amp; nevek(i)</code> – az <code>&amp;</code> jel fűzi össze a szöveget és a nevet.</p></details>
+    </div>
+  </article>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Készítette Bakó Tamás, 2026. december. A kódok szabadon felhasználhatók az órán és otthon.</p>
+    <p class="flinks"><a href="index.html#rolam">Rólam</a> · <a href="kodnyomozo.html">Kódnyomozó</a> · <a href="letoltesek.html">Letöltések</a> · <a href="forrasok.html">Források</a> · <a href="https://sites.google.com/view/makrok-az-irodaban">Tanulói oldal (Google Sites)</a></p>
+  </div>
+</footer>
+</body>
+</html>
